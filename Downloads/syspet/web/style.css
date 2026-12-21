@@ -1,0 +1,191 @@
+/* ===== SysPet · Fennix =====
+   1. colours  2. page layout  3. cards and stats  4. Fennix (faces, ears, animations)  5. report page / print */
+
+/* 1. Desert palette: sand, cream, orange, brown, dark green. --c = colour of the current mood (set by app.js) */
+:root{--sand:#e8c98f;--cream:#fff7e6;--paper:#fffaf0;--orange:#e98a3c;--brown:#4a2c1a;--brown-l:#8a6a4f;--green:#1f3d2f;--green-l:#3b5e4a;
+  --bg:var(--cream);--card:var(--paper);--line:#ecd9b4;--ink:var(--brown);--mut:var(--brown-l);--c:#4f9a62}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 50% -10%,#ffe9bd 0,var(--bg) 55%) fixed}
+main{max-width:1180px;margin:auto;padding:20px 16px 30px}
+a{color:var(--green);font-weight:700}
+button{font:inherit;color:var(--cream);background:var(--green);border:0;border-radius:99px;padding:6px 16px;cursor:pointer;transition:background .2s}
+button:hover{background:var(--green-l)}
+h1{margin:0;font-size:32px;color:var(--green);letter-spacing:.5px}
+h1 small{display:block;font-size:14px;color:var(--mut);font-weight:400;letter-spacing:0}
+h2{margin:0 0 8px;font-size:16px;color:var(--green)}
+h2.sub{margin-top:16px}
+.hint{font-weight:400;font-size:13px;color:var(--mut);margin-left:6px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.tools{display:flex;gap:14px;align-items:center}
+footer{margin-top:24px;text-align:center;font-size:13px;color:var(--mut)}
+
+/* 2. Layout: [stats | Fennix | stats] on desktop, stacked on a phone */
+.hero{display:grid;grid-template-columns:1fr minmax(320px,440px) 1fr;gap:16px;align-items:center;margin:18px 0}
+.side{display:grid;gap:14px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dune{width:100%;border-radius:36px;padding:10px 10px 0;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#ffe9bd) 0,#ffe1a8 55%,var(--sand) 56%,#dcb26b 100%);
+  border:4px solid var(--c);transition:border-color .6s,background .6s;box-shadow:0 10px 30px #4a2c1a22}
+.badge{display:inline-block;padding:3px 20px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;
+  text-transform:capitalize;letter-spacing:.5px;transition:background .6s}
+.bubble{background:var(--card);border:2px solid var(--c);border-radius:18px;padding:10px 18px;text-align:center;width:100%;transition:border-color .6s}
+.bubble span{font-size:18px;font-weight:700}
+.bubble small{display:block;color:var(--mut)}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.88);opacity:.3}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:12px 0}
+
+/* 3. Cards, ring gauges, mood chips, charts */
+.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 2px 8px #4a2c1a12}
+.card{margin-top:12px}.cols .card{margin-top:0}
+.stat{display:flex;align-items:center;gap:14px;transition:border-color .4s,background .4s}
+.stat.small{padding:8px 14px}
+.stat .txt{flex:1;min-width:0}.stat .name{font-size:14px;color:var(--mut)}
+.stat b{display:block;font-size:24px;line-height:1.2;color:var(--green)}
+.stat small{color:var(--mut);font-size:12px}
+.stat.hot{border-color:#d9453a;background:#fff0e8}.stat.hot b{color:#c0392b}
+.ring{width:64px;height:64px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--green-l);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset .8s,stroke .4s}
+.hot .ring .fg{stroke:#d9453a}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.chip{border:2px solid var(--line);border-radius:14px;padding:8px 10px;cursor:pointer;background:var(--cream);opacity:.6;
+  transition:all .4s;display:flex;flex-direction:column;gap:2px}
+.chip i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.chip b{text-transform:capitalize}.chip small{color:var(--mut);font-size:12px;line-height:1.3}
+.chip:hover{opacity:.9}
+.chip.on{opacity:1;transform:translateY(-3px) scale(1.03);box-shadow:0 6px 14px #4a2c1a2a}
+ul{list-style:none;padding:0;margin:0}
+li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+li i{color:var(--mut);font-style:normal;margin-right:8px}
+li .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+svg{width:100%}polyline{fill:none;stroke-width:2}
+#spark{height:60px}#spark polyline{stroke-width:2.5}
+#hist{height:220px;background:var(--cream);border-radius:12px}
+#hist polyline{stroke-width:2.2;vector-effect:non-scaling-stroke}
+#hist line{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+#timeline{height:26px;border-radius:8px;overflow:hidden;background:var(--line)}
+.legend{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.legend span{margin-right:14px;white-space:nowrap}.legend em{font-style:normal;display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* 4. FENNIX ---------------------------------------------------------------
+   app.js puts "mood-happy", "mood-tired" ... on <svg id="fox">. Everything below only reacts to that class. */
+.fox{display:block;max-width:420px;margin:0 auto;overflow:visible}
+.shadow{fill:#4a2c1a2e}
+/* hide every mood-specific part, then show the right ones (opacity so it fades smoothly) */
+.eye,.brow,.mouth,.prop,.blush,.body-curl,.rumble{opacity:0;transition:opacity .5s}
+.mood-happy .eye-happy,.mood-tired .eye-tired,.mood-hungry .eye-hungry,.mood-feverish .eye-feverish,
+.mood-scared .eye-scared,.mood-worried .eye-worried,.mood-sleeping .eye-sleeping{opacity:1}
+.mood-happy .brow-happy,.mood-tired .brow-tired,.mood-hungry .brow-hungry,.mood-feverish .brow-feverish,
+.mood-scared .brow-scared,.mood-worried .brow-worried{opacity:1}
+.mood-happy .mouth-happy,.mood-tired .mouth-tired,.mood-hungry .mouth-hungry,.mood-feverish .mouth-feverish,
+.mood-scared .mouth-scared,.mood-worried .mouth-worried,.mood-sleeping .mouth-sleeping{opacity:1}
+.blush{fill:#ff8a7a}
+.mood-happy .blush{opacity:.4}.mood-feverish .blush{opacity:.95;fill:#ee3d34}.mood-tired .blush{opacity:.15}
+.mood-hungry .bowl,.mood-sleeping .zzz,.mood-feverish .sweat,.mood-feverish .steam,.mood-scared .bang,.mood-worried .ask{opacity:1}
+.mood-hungry .rumble{opacity:1}
+.mood-scared .sweat{opacity:1}.mood-scared .sweat .d1,.mood-scared .sweat .d3{display:none}
+.mood-worried .sweat{opacity:1}.mood-worried .sweat .d2,.mood-worried .sweat .d3{display:none}
+
+/* body pose: sitting or curled up */
+.body-sit,.tail,.head{transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.mood-sleeping .body-curl{opacity:1}
+.mood-sleeping .body-sit,.mood-sleeping .tail{opacity:0}
+.head{transform-origin:200px 285px}
+.mood-tired .head{transform:translateY(12px) rotate(4deg)}
+.mood-hungry .head{transform:translateY(10px) rotate(3deg)}   /* head bows down to look at the tummy */
+.mood-worried .head{transform:rotate(-7deg)}
+.mood-feverish .head{transform:translateY(4px)}
+.mood-sleeping .head{transform:translate(-26px,84px) rotate(-8deg) scale(.88)}
+.mood-sleeping .shadow{transform:scaleX(1.15);transform-origin:200px 398px}
+
+/* ears: three nested groups: position (attribute), mood angle (here), idle twitch (animation) */
+.ear{transition:transform .7s cubic-bezier(.3,1.5,.5,1);transform:rotate(-10deg)}
+.mood-happy .ear{transform:rotate(-6deg) scaleY(1.04)}
+.mood-tired .ear{transform:rotate(-78deg) scaleY(.82)}              /* drooping */
+.mood-hungry .ear{transform:rotate(-30deg) scaleY(.94)}
+.mood-feverish .ear{transform:rotate(-22deg)}
+.mood-scared .ear{transform:rotate(2deg) scaleY(1.1)}                /* straight up */
+.mood-worried .ear-l{transform:rotate(-38deg)}
+.mood-worried .ear-r{transform:rotate(14deg) scaleY(.95)}            /* slightly tilted, uneven */
+.mood-sleeping .ear{transform:rotate(-50deg) scaleY(.78)}
+.twitch{animation:twitch 6s infinite}.twitch.t2{animation-delay:-3s}
+@keyframes twitch{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-5deg)}96%{transform:rotate(3deg)}}
+
+/* idle animations */
+.fox-all{animation:none}
+.body-sit{transform-origin:200px 392px;animation:breathe 3.4s ease-in-out infinite}
+.mood-tired .body-sit{animation-duration:6s}
+@keyframes breathe{50%{transform:scaleY(1.025)}}
+.mood-sleeping .body-curl{animation:breathe-c 4.5s ease-in-out infinite;transform-origin:200px 400px}
+@keyframes breathe-c{50%{transform:scale(1.02,1.05)}}
+.tail{transform-origin:250px 345px;animation:wag 2.6s ease-in-out infinite}
+.mood-happy .tail{animation-duration:.7s}
+.mood-tired .tail{animation:none;transform:rotate(18deg)}
+.mood-scared .tail{animation:wag .25s ease-in-out infinite}
+.mood-feverish .tail{animation-duration:1.4s}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.blink{animation:none}
+.mood-happy .bl-l,.mood-worried .bl-l,.mood-hungry .bl-l{transform-origin:163px 214px;animation:blink 4.5s infinite}
+.mood-happy .bl-r,.mood-worried .bl-r,.mood-hungry .bl-r{transform-origin:237px 214px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.mood-happy .fox-all{animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+.mood-scared .fox-all{animation:shiver .16s linear infinite}
+@keyframes shiver{0%{transform:translateX(-2.5px)}50%{transform:translateX(2.5px)}100%{transform:translateX(-2.5px)}}
+.mood-feverish .fox-all{animation:wobble 1.6s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.mood-worried .fox-all{animation:fidget 2.2s ease-in-out infinite}
+@keyframes fidget{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
+/* extras */
+.z{font:800 34px "Trebuchet MS",sans-serif;fill:var(--green);opacity:0}
+.mood-sleeping .z{animation:zfloat 3s ease-in-out infinite}
+.mood-sleeping .z2{animation-delay:1s}.mood-sleeping .z3{animation-delay:2s}
+@keyframes zfloat{0%{opacity:0;transform:translate(-14px,24px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(16px,-26px) scale(1.15)}}
+.drop{fill:#7cc7ee;stroke:#4a9cc7;stroke-width:1.5;opacity:0}
+.mood-feverish .drop,.mood-scared .drop,.mood-worried .drop{animation:drip 1.8s ease-in infinite}
+.drop.d2{animation-delay:.6s!important}.drop.d3{animation-delay:1.2s!important}
+@keyframes drip{0%{opacity:0;transform:translateY(-8px)}20%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
+.s{opacity:0}.mood-feverish .s{animation:steam 2s ease-out infinite}.mood-feverish .s2{animation-delay:1s}
+@keyframes steam{0%{opacity:0;transform:translateY(16px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
+.mark{font:800 52px "Trebuchet MS",sans-serif;fill:var(--orange);stroke:var(--brown);stroke-width:1.5}
+.mark.q{fill:var(--green-l)}
+.mood-scared .mark{animation:markpop .5s ease-in-out infinite alternate}
+.mood-worried .mark{animation:markpop 1.2s ease-in-out infinite alternate}
+@keyframes markpop{to{transform:translateY(-8px) scale(1.08)}}
+.grr{font:800 15px "Trebuchet MS",sans-serif;fill:var(--brown)}
+.mood-hungry .belly{animation:growl 1.1s ease-in-out infinite;transform-origin:200px 350px}
+@keyframes growl{50%{transform:scale(.93,.88)}}
+.pant{animation:pant .6s ease-in-out infinite alternate;transform-origin:200px 266px}
+@keyframes pant{to{transform:scaleY(1.18)}}
+.chatter{animation:chatter .14s linear infinite alternate;transform-origin:200px 268px}
+@keyframes chatter{to{transform:scaleY(.7)}}
+.lick{animation:lick 1.4s ease-in-out infinite;transform-origin:206px 265px}
+@keyframes lick{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.snot{animation:bubble 3s ease-in-out infinite;transform-origin:212px 255px}
+@keyframes bubble{0%,100%{transform:scale(.4)}60%{transform:scale(1.3)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* Tablet / phone: Fennix first, stats below in two columns */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr 1fr}
+  .stage{grid-column:1/-1;grid-row:1}
+  h1{font-size:26px}
+}
+@media (max-width:520px){
+  main{padding:12px 10px}
+  .hero{grid-template-columns:1fr}
+  .stat b{font-size:21px}.ring{width:54px;height:54px}
+  .bubble span{font-size:16px}
+}
+
+/* 5. Report page + printing (report.html shares this file) */
+table{width:100%;border-collapse:collapse;margin-bottom:14px}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line)}
+#chart{height:220px;background:var(--card);border-radius:12px}
+@media print{:root{--bg:#fff;--card:#fff;--line:#bbb;--ink:#000;--mut:#444}body{background:#fff}.noprint,button{display:none}}
