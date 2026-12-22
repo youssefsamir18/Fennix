@@ -1,0 +1,4 @@
+web/data/*
+!web/data/.gitkeep
+*.tmp
+big.tmp
